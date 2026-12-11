@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-11",
+  "project": "DUE/LAB",
+  "author": "Reynaldo Veloz",
+  "rtl_files": 30,
+  "rtl_byte_identical_to_delivery": true,
+  "external_source_dependencies": false,
+  "simulation": {
+    "simulator": "Questa FSE 25.1",
+    "passed": 19,
+    "failed": 0,
+    "cases": [
+      "store0",
+      "store1",
+      "store2",
+      "store3",
+      "store4",
+      "store5",
+      "store6",
+      "store7",
+      "store8",
+      "store9",
+      "store8_change",
+      "store9_change",
+      "config_spi0",
+      "config_spi2",
+      "restore",
+      "controls",
+      "engines",
+      "notice_ok",
+      "notice_error"
+    ]
+  },
+  "build": {
+    "tool": "Quartus Prime Lite 25.1std",
+    "fitter": "Successful",
+    "logic_elements": 5918,
+    "device_logic_elements": 6272,
+    "registers": 2332,
+    "memory_bits": 199808,
+    "m9k": 30,
+    "multiplier_9bit_elements": 30,
+    "minimum_slacks_ns": {
+      "Setup": 2.107,
+      "Hold": 0.138,
+      "Minimum Pulse Width": 4.198
+    },
+    "memory_initialization_warning_audit": {
+      "policy": "Solo127004 sin datos truncados y contrastado con RTL; otras críticas se rechazan.",
+      "memories": []
+    },
+    "memory_limit_mib": 2048,
+    "processors": 1
+  },
+  "image": {
+    "path": "output_files/instrument.spi.bin",
+    "bytes": 524288,
+    "sha256": "d51e4458b5f816c44fbc14ea6a57801dd161a8634d19de1559522749eb58b9b0"
+  },
+  "pins": [
+    {
+      "port": "clk_100",
+      "pin": 88
+    },
+    {
+      "port": "vga_g[0]",
+      "pin": 114
+    },
+    {
+      "port": "vga_g[1]",
+      "pin": 112
+    },
+    {
+      "port": "vga_g[2]",
+      "pin": 110
+    },
+    {
+      "port": "vga_g[3]",
+      "pin": 105
+    },
+    {
+      "port": "vga_r[0]",
+      "pin": 103
+    },
+    {
+      "port": "vga_r[1]",
+      "pin": 100
+    },
+    {
+      "port": "vga_r[2]",
+      "pin": 98
+    },
+    {
+      "port": "vga_r[3]",
+      "pin": 51
+    },
+    {
+      "port": "vga_b[0]",
+      "pin": 87
+    },
+    {
+      "port": "vga_b[1]",
+      "pin": 85
+    },
+    {
+      "port": "vga_b[2]",
+      "pin": 83
+    },
+    {
+      "port": "vga_b[3]",
+      "pin": 77
+    },
+    {
+      "port": "vga_hsync_n",
+      "pin": 75
+    },
+    {
+      "port": "vga_vsync_n",
+      "pin": 71
+    },
+    {
+      "port": "dac0_cs_n",
+      "pin": 127
+    },
+    {
+      "port": "dac0_sck",
+      "pin": 128
+    },
+    {
+      "port": "dac0_sdi",
+      "pin": 129
+    },
+    {
+      "port": "dac1_cs_n",
+      "pin": 132
+    },
+    {
+      "port": "dac1_sck",
+      "pin": 133
+    },
+    {
+      "port": "dac1_sdi",
+      "pin": 135
+    },
+    {
+      "port": "touch_rx",
+      "pin": 115
+    },
+    {
+      "port": "touch_tx",
+      "pin": 113
+    },
+    {
+      "port": "sd_sck",
+      "pin": 54
+    },
+    {
+      "port": "sd_cmd",
+      "pin": 67
+    },
+    {
+      "port": "sd_dat3",
+      "pin": 66
+    },
+    {
+      "port": "sd_dat0",
+      "pin": 55
+    },
+    {
+      "port": "diag_rx",
+      "pin": 136
+    },
+    {
+      "port": "diag_tx",
+      "pin": 137
+    }
+  ],
+  "hardware_programmed": false,
+  "reporting_note": "Reconstrucción local independiente. La evidencia física y los recursos de la entrega se conservan separadamente en entrega.json.",
+  "build_guard_tests_passed": 5
+}

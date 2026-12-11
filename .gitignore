@@ -1,0 +1,45 @@
+# Quartus y simuladores
+db/
+incremental_db/
+output_files/
+qdb/
+greybox_tmp/
+.workflow/
+*.qws
+*.qdf
+*.sof
+*.pof
+*.rpd
+*.rbf
+*.jic
+*.log
+*.wlf
+*.vcd
+transcript
+simulation/work*/
+simulation/ghdl/
+simulation/ghdl-logs/
+simulation/frame*.hex
+# Datos locales
+respaldos/
+runs/
+.dpl/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Informe LaTeX: conservar el PDF final y las fotografías
+/informe/tmp/
+/informe/figuras/*.hex
+*.aux
+*.fls
+*.fdb_latexmk
+*.toc
+*.out
+*.synctex.gz
+
+# Entorno local del formateador
+.venv-vsg/

@@ -1,0 +1,128 @@
+{
+  "revision": "instrument",
+  "tests": {
+    "store0": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=0"
+      ]
+    },
+    "store1": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=1"
+      ]
+    },
+    "store2": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=2"
+      ]
+    },
+    "store3": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=3"
+      ]
+    },
+    "store4": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=4"
+      ]
+    },
+    "store5": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=5"
+      ]
+    },
+    "store6": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=6"
+      ]
+    },
+    "store7": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=7"
+      ]
+    },
+    "store8": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=8"
+      ]
+    },
+    "store9": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=9"
+      ]
+    },
+    "store8_change": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=8",
+        "-gCHANGE=true"
+      ]
+    },
+    "store9_change": {
+      "bench": "store_tb",
+      "source": "tests/store_tb.vhd",
+      "args": [
+        "-gMODE=9",
+        "-gCHANGE=true"
+      ]
+    },
+    "config_spi0": {
+      "bench": "config_spi_tb",
+      "source": "tests/config_spi_tb.vhd",
+      "args": [
+        "-gMODE=0"
+      ]
+    },
+    "config_spi2": {
+      "bench": "config_spi_tb",
+      "source": "tests/config_spi_tb.vhd",
+      "args": [
+        "-gMODE=2"
+      ]
+    },
+    "restore": {
+      "bench": "restore_tb",
+      "source": "tests/restore_tb.vhd"
+    },
+    "controls": {
+      "bench": "controls_tb",
+      "source": "tests/controls_tb.vhd"
+    },
+    "engines": {
+      "bench": "engines_tb",
+      "source": "tests/engines_tb.vhd"
+    },
+    "notice_ok": {
+      "bench": "notice_tb",
+      "source": "tests/notice_tb.vhd"
+    },
+    "notice_error": {
+      "bench": "notice_tb",
+      "source": "tests/notice_tb.vhd",
+      "args": [
+        "-gFAULT=true"
+      ]
+    }
+  }
+}

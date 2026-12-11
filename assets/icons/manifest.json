@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "format": "coverage4",
+  "packing": "row-major, high-nibble first",
+  "coverage": "0=background, 15=foreground; color selected by theme",
+  "total_bytes": 4736,
+  "sha256": "0bb3766f02a1d7ee33579dc617e7500f6f30956785c82045537679590c05b850",
+  "status": "exported; hardware compositor not integrated",
+  "assets": [
+    {
+      "name": "logic",
+      "offset": 0,
+      "length": 512,
+      "width": 32,
+      "height": 32,
+      "sha256": "95b7ce82261f72a8b6d349ab7093418d343dac9b5541572413c6b8e53ea6dfd5"
+    },
+    {
+      "name": "power",
+      "offset": 512,
+      "length": 512,
+      "width": 32,
+      "height": 32,
+      "sha256": "fb7ef004cac972d325ad1c3d31bea47593828cba2b0272ce009312bdbc3c5d55"
+    },
+    {
+      "name": "proto",
+      "offset": 1024,
+      "length": 512,
+      "width": 32,
+      "height": 32,
+      "sha256": "a48d3d9744fbc359694c0f69529c0be0bef3d3401c9ec478ca8a2eb18d6892d2"
+    },
+    {
+      "name": "saw",
+      "offset": 1536,
+      "length": 512,
+      "width": 32,
+      "height": 32,
+      "sha256": "58c6eaacdc1477fa722202175aba65b0e6c3bda5a7773a20ae8b64ab70f51de6"
+    },
+    {
+      "name": "sd",
+      "offset": 2048,
+      "length": 512,
+      "width": 32,
+      "height": 32,
+      "sha256": "3053bf9e80e2a47cba69b90c50d0e3d60773730da69f3f3b1fed8bb8197f4257"
+    },
+    {
+      "name": "settings",
+      "offset": 2560,
+      "length": 512,
+      "width": 32,
+      "height": 32,
+      "sha256": "c8aa7ff8a2e2d30c6ad66fc2def90e7eddfdb7369a645db9b3d88be3374bc88c"
+    },
+    {
+      "name": "sine",
+      "offset": 3072,
+      "length": 512,
+      "width": 32,
+      "height": 32,
+      "sha256": "2438633133987b0a38c8281db747be89dc0f0e2a7c5459c2b09c411cecbc8b01"
+    },
+    {
+      "name": "square",
+      "offset": 3584,
+      "length": 512,
+      "width": 32,
+      "height": 32,
+      "sha256": "4414a4e4d2009e94b66b8ca2f7da2c84a6687fdb7e64c2cb08949165d21a3a7f"
+    },
+    {
+      "name": "triangle",
+      "offset": 4096,
+      "length": 512,
+      "width": 32,
+      "height": 32,
+      "sha256": "2d6e0ef86ded1e64ab0d634d01b3c01dfcbdc1ba949755d62cc1e20c283b2847"
+    },
+    {
+      "name": "rounded_corner",
+      "offset": 4608,
+      "length": 128,
+      "width": 16,
+      "height": 16,
+      "sha256": "ad2a30ba8969d4785bd4bc8d5667f245199085b18dd2a956eae0e9a0e2c8cdce"
+    }
+  ]
+}

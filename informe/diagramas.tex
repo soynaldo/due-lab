@@ -1,0 +1,27 @@
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\arquitectura}{%
+\begin{tikzpicture}[>=Latex,box/.style={draw=azul,rounded corners,fill=claro,align=center,minimum width=3.4cm,minimum height=1.1cm},every node/.style={font=\small}]
+\node[box,minimum height=2.3cm] (fpga) {Cyclone IV E\\Control y registros\\Dos DDS + escalado\\Renderizado y FSM};
+\node[box,left=1.2cm of fpga] (touch) {Panel táctil\\SP3232 + UART};
+\node[box,right=1.2cm of fpga] (vga) {Red RGB444\\Monitor VGA};
+\node[box,below=1.3cm of fpga] (sd) {MicroSD / SPI\\Configuración A/B};
+\node[box,left=1.2cm of sd] (d0) {MCP4921 / CH1\\Salida analógica};
+\node[box,right=1.2cm of sd] (d1) {MCP4921 / CH2\\Salida analógica};
+\draw[<->] (touch)--(fpga);
+\draw[->] (fpga)--(vga);
+\draw[<->] (fpga)--(sd);
+\draw[->] (fpga.south west)--node[left]{SPI}(d0.north);
+\draw[->] (fpga.south east)--node[right]{SPI}(d1.north);
+\node[above=.3cm of fpga] {Reloj de entrada: 100 MHz};
+\end{tikzpicture}}
+\newcommand{\redvga}{%
+\begin{tikzpicture}[>=Latex,every node/.style={font=\small}]
+\foreach \y/\bit/\r in {3/0/4 k,2/1/2 k,1/2/1 k,0/3/510}{
+\node[left] at (0,\y) {FPGA bit \bit};
+\draw (0,\y)--(1,\y); \draw (1,\y-.18) rectangle (2.5,\y+.18);
+\node[fill=white] at (1.75,\y) {\r\,$\Omega$}; \draw (2.5,\y)--(3.4,\y);}
+\draw (3.4,0)--(3.4,3); \draw[->] (3.4,1.5)--(6,1.5) node[right]{R, G o B};
+\draw (5,1.5)--(5,.7); \draw (4.75,-.3) rectangle (5.25,.7);
+\node[right] at (5.3,.2){75 $\Omega$ del monitor};
+\draw (5,-.3)--(5,-.7);\node[below] at (5,-.7){GND};
+\end{tikzpicture}}

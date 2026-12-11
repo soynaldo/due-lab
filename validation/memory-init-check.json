@@ -1,0 +1,23 @@
+{
+  "policy": "Solo127004 sin datos truncados y contrastado con RTL; otras críticas se rechazan.",
+  "memories": [
+    {
+      "declared_depth": 4096,
+      "used_depth": 2400,
+      "width": 12,
+      "entries_verified": 2400,
+      "truncated_entries": 0,
+      "file": "instrument.ram0_vga_instrument_957c70d8.hdl.mif",
+      "warning": 127004
+    },
+    {
+      "declared_depth": 4096,
+      "used_depth": 2240,
+      "width": 16,
+      "entries_verified": 2240,
+      "truncated_entries": 0,
+      "file": "instrument.ram2_vga_instrument_957c70d8.hdl.mif",
+      "warning": 127004
+    }
+  ]
+}

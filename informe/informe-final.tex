@@ -1,0 +1,361 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern,microtype,amsmath,graphicx,booktabs,tabularx,longtable,array,float,tikz}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor,fancyhdr,caption,needspace,titlesec,enumitem}
+\definecolor{azul}{HTML}{174B66}
+\definecolor{claro}{HTML}{EDF4F7}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\usepackage{bookmark}
+\usepackage{tocloft}
+\setlength{\cftsecnumwidth}{2.5em}
+\tocloftpagestyle{fancy}
+\renewcommand{\cfttoctitlefont}{\large\bfseries\color{black}}
+\renewcommand{\cftsecaftersnum}{.}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{15pt}
+\hypersetup{pdftitle={DUE/LAB: generador de funciones de dos canales},pdfauthor={Reynaldo Veloz},pdfsubject={Informe final de Circuitos Digitales II}}
+\setcounter{tocdepth}{1}
+\shorthandoff{<>}
+\input{diagramas}
+\AddToHook{cmd/section/before}{\Needspace{5\baselineskip}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.5em}
+\titleformat{\section}{\large\bfseries\color{black}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection.}{.6em}{}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Reynaldo Veloz | 1-21-0632}
+\fancyfoot[R]{\small Informe final | Ciclo 3-2026 | \thepage}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[table]{position=top,skip=8pt}
+% Separación uniforme entre tablas, títulos y párrafos.
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{14pt plus 2pt minus 2pt}
+\setlength{\LTpre}{12pt}
+\setlength{\LTpost}{12pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\foto}[3][.88]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{figuras/#2}\caption{#3}\end{figure}}
+\begin{document}
+% Portada, presentación e índice ocupan páginas independientes.
+\thispagestyle{fancy}
+\begin{center}
+\vspace*{.6cm}
+{\large CIRCUITOS DIGITALES II · CICLO 3-2026\par}
+\vspace{1.1cm}
+{\fontsize{36}{40}\selectfont\bfseries\color{black} DUE/LAB\par}
+\vspace{.4cm}
+{\LARGE\bfseries\color{black}Generador programable\par de formas de onda\par}
+\vspace{.5cm}
+{\large Instrumento de dos canales sobre FPGA\par}
+\vspace{.7cm}
+\includegraphics[width=.86\linewidth,height=8cm,keepaspectratio]{figuras/montaje-final.png}\par
+\vspace{.6cm}
+{\Large\bfseries Informe final del proyecto n.º 3\par}
+\vspace{.6cm}
+{\large Reynaldo Veloz\par}
+{\large Matrícula: 1-21-0632\par}
+\vspace{.4cm}
+Proyecto individual\par
+11 de diciembre de 2026\par
+\end{center}
+\clearpage
+\section*{Presentación}\addcontentsline{toc}{section}{Presentación}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.7cm}Y}
+Estudiante & Reynaldo Veloz\\[5pt]
+Matrícula & 1-21-0632\\[5pt]
+Asignatura & Circuitos Digitales II\\[5pt]
+Período & Ciclo 3-2026\\[5pt]
+Proyecto & N.º 3: generador programable de formas de onda\\[5pt]
+Modalidad & Proyecto individual\\[5pt]
+Plataforma & DueProLogic EPT-4CE6-AF / Cyclone IV E\\[5pt]
+Fecha & 11 de diciembre de 2026
+\end{tabularx}
+\end{table}
+\vspace{6pt}
+
+Este informe presenta el diseño, la implementación y las pruebas del instrumento DUE/LAB. Describe la solución construida, sus diferencias respecto a la propuesta inicial y los límites que se observaron durante la integración.
+
+\clearpage
+\tableofcontents
+\clearpage
+\section{Descripción, objetivos y alcance}
+El proyecto n.º 3 de la guía de Circuitos Digitales II plantea un generador de ondas implementado con lógica programable, memoria externa, conversión digital--analógica y selección digital de parámetros \cite{rubrica}. La solución desarrollada amplía el generador a dos canales autónomos e incorpora presentación gráfica y almacenamiento removible.
+
+\subsection{Objetivo general}
+Diseñar e implementar un instrumento que genere formas de onda configurables mediante FPGA, con dos salidas analógicas verificables, interfaz de usuario y conservación de sus parámetros.
+\subsection{Objetivos específicos}
+\begin{itemize}
+\item Sintetizar cuatro formas de onda mediante acumuladores de fase y aritmética digital.
+\item Controlar dos DAC externos sin delegar la síntesis a un microcontrolador.
+\item Mostrar y modificar los parámetros de cada canal mediante VGA y touch RS-232.
+\item Guardar y recuperar una configuración en microSD, con detección de datos inválidos.
+\item Verificar módulos mediante simulación y comprobar el funcionamiento del montaje.
+\end{itemize}
+\subsection{Funciones de la versión final}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{lY}\toprule
+Elemento & Implementación \\\midrule
+Canales & Dos salidas con frecuencia, forma, amplitud y centro independientes.\\
+Formas & Seno, cuadrada de 50\%, triangular simétrica y sierra ascendente.\\
+Frecuencia & Ajuste de 1 Hz a 10 kHz; muestreo fijo de 100 kS/s por canal.\\
+Salida & DAC de 12 bits; alimentación y referencia nominales de 3,3 V.\\
+Interfaz & VGA 640$\times$480, RGB444, touch serial y tres temas gráficos.\\
+Persistencia & Una configuración; guardado manual y carga al arrancar.\\
+Arranque & Ambos canales deshabilitados hasta una acción del usuario.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+El generador lógico, los presets de protocolos, la medición de señales y la modificación del ciclo de trabajo quedaron fuera de esta versión. Las opciones gráficas reservadas no equivalen a instrumentos implementados. No se incorporó adquisición analógica mediante ADC.
+
+\section{Selección de componentes}
+La tarjeta utilizada es la DueProLogic EPT-4CE6-AF con FPGA EP4CE6E22C8. Su reloj de 100 MHz, memoria interna y conectores permiten ejecutar simultáneamente síntesis, vídeo y control. La programación y compilación se realizan desde el equipo de desarrollo; el funcionamiento del instrumento se implementa en hardware descrito en VHDL.
+
+Se eligió el MCP4921 porque conserva en la FPGA la generación de cada muestra y ofrece 12 bits mediante una interfaz SPI sencilla. Un sintetizador integrado como el AD9833 habría trasladado parte de esa función a otro circuito. Se instalaron dos MCP4921 para obtener canales independientes. La microSD reemplaza la EEPROM de la propuesta inicial como memoria externa de parámetros. El touch sustituyó los controles mecánicos como medio principal de interacción.
+
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{lY}\toprule
+Componente & Función en el montaje \\\midrule
+DueProLogic / Cyclone IV E & Síntesis DDS, control, vídeo y comunicaciones.\\
+Dos MCP4921 & Conversión de las muestras digitales a tensión analógica.\\
+Red resistiva RGB444 & Conversión de cuatro bits por color a niveles VGA.\\
+Monitor con touch serial & Visualización y selección de parámetros.\\
+SP3232 y DB9 & Adaptación de UART de 3,3 V a niveles RS-232.\\
+MicroSD y socket de la placa & Lectura y escritura de configuración.\\
+Placas perforadas y conectores & Montaje de los DAC y del adaptador de vídeo.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Las salidas quedaron conectadas directamente a los MCP4921, sin operacional ni filtro externo. Por ello, el análisis de salida se limita al DAC y a las pruebas disponibles; no se atribuyen tensiones negativas, capacidad de potencia ni adaptación de 50 $\Omega$.
+
+\section{Arquitectura digital}
+\begin{figure}[htbp]\centering\resizebox{\linewidth}{!}{\arquitectura}\caption{Organización funcional. Las tareas de generación y comunicación son circuitos concurrentes dentro de la FPGA.}\end{figure}
+Los registros de configuración alimentan dos motores DDS. Cada motor calcula muestras con su propia fase y parámetros; cada DAC dispone de su transmisor SPI. El subsistema gráfico presenta los registros de control y una vista previa matemática de las señales. El receptor táctil convierte paquetes seriales en eventos de interfaz. El controlador de almacenamiento opera sobre una instantánea de configuración para evitar mezclar parámetros durante un guardado.
+
+La implementación final contiene 30 archivos RTL locales. Se separan las funciones de generación, escalado, vídeo, UART, interpretación táctil, transporte SPI y persistencia. Las máquinas de estados controlan las transacciones; contadores y habilitaciones establecen sus tiempos. El reloj de interfaz de 25 MHz se obtiene del de 100 MHz. La generación de muestras utiliza una habilitación cada 1000 ciclos, sin detener el resto de los módulos.
+
+\section{Generación de señales y conversión analógica}
+\subsection{Síntesis digital directa}
+Para cada canal se conserva un acumulador de fase de 32 bits:
+\begin{align}
+\phi[n+1]&=(\phi[n]+K)\bmod 2^{32},\\
+K&\simeq\operatorname{round}\left(\frac{f_o2^{32}}{f_s}\right),\qquad f_s=100\,000\ \text{muestras/s}.
+\end{align}
+El incremento determina la frecuencia sin modificar el periodo de actualización del DAC. Una tabla de 1024 entradas, direccionada con los bits superiores de fase, genera el seno. La cuadrada utiliza la mitad del periodo como nivel alto; las formas triangular y de sierra se obtienen de la fase mediante operaciones aritméticas.
+
+La separación teórica entre frecuencias DDS es $f_s/2^{32}\approx23,283$ $\mu$Hz. Esta cifra no expresa precisión del reloj ni resolución de los controles de usuario. A 1 kHz se dispone de 100 muestras por periodo; a 10 kHz, de 10. La menor cantidad de muestras y el asentamiento del DAC limitan la fidelidad, especialmente en formas con armónicos elevados.
+\subsection{Amplitud y centro}
+La señal normalizada se escala y desplaza antes de convertirla a un código de 12 bits. Para mantenerla dentro de la alimentación unipolar se exige:
+\begin{equation}
+0\leq V_c\leq3300\ \text{mV},\qquad
+0\leq V_{pp}\leq2\min(V_c,3300-V_c).
+\end{equation}
+Con ganancia unitaria, el modelo ideal del DAC es $V_o=V_{REF}D/4096$, con $D$ entre 0 y 4095 \cite{mcp}. Para 3,3 V, un código equivale aproximadamente a 0,806 mV. Los valores presentados son nominales: dependen de la referencia real y no constituyen una calibración metrológica.
+
+Deshabilitar un canal detiene su forma de onda y conserva una tensión continua en el centro configurado. No desconecta físicamente la salida, no la vuelve de alta impedancia y no garantiza cero voltios.
+\subsection{Enlace con los MCP4921}
+Cada trama contiene 16 bits: prefijo de control \texttt{0011} seguido de los 12 bits de muestra, enviados primero por el bit más significativo. Se utiliza SPI modo 0 a 5 MHz. Los 16 pulsos requieren 3,2 $\mu$s y, junto con las separaciones de control, caben en el intervalo de 10 $\mu$s entre muestras.
+
+\begin{table}[htbp]\centering
+\caption{Conexión de cada MCP4921 en encapsulado de ocho pines \cite{mcp}.}
+\begin{tabular}{cll}\toprule
+Pin & Nombre & Conexión \\\midrule
+1 & VDD & 3,3 V\\2 & CS & Selección del canal desde FPGA\\3 & SCK & Reloj SPI del canal\\4 & SDI & Datos del canal\\5 & LDAC & GND\\6 & VREF & 3,3 V nominal\\7 & VSS & GND común\\8 & VOUT & Salida analógica\\\bottomrule
+\end{tabular}\end{table}
+Con LDAC conectado a GND, el código se transfiere a la salida al finalizar la escritura mediante CS. La frecuencia SPI es una condición digital; no demuestra por sí misma el asentamiento o la distorsión de la salida.
+
+\section{Interfaz gráfica y control táctil}
+\subsection{Vídeo VGA y RGB444}
+La temporización utiliza 640$\times$480 píxeles visibles y 800$\times$525 posiciones totales, con reloj de píxel de 25 MHz. De ello resultan 31,25 kHz horizontales y aproximadamente 59,52 Hz verticales. HSYNC y VSYNC son señales separadas de polaridad negativa.
+
+Se asignan cuatro salidas digitales a cada componente de color. Cada grupo converge mediante resistencias ponderadas sobre la entrada analógica del monitor, que proporciona la terminación nominal de 75 $\Omega$. Los pesos de menor a mayor son 4 k$\Omega$, 2 k$\Omega$, 1 k$\Omega$ y 510 $\Omega$.
+El paralelo de la red es aproximadamente 269,5 $\Omega$; con los cuatro bits activos, el modelo resistivo ideal entrega cerca de 0,72 V. RGB444 ofrece 4096 combinaciones digitales nominales; no se midió la diferenciación instrumental de todos esos colores. El conector VGA utiliza R/G/B en 1/2/3, sincronismos en 13/14 y retornos de tierra comunes. El pin 9 no se conecta a GND.
+\begin{figure}[htbp]\centering\redvga\caption{Red repetida para rojo, verde y azul. El bit 0 es el de menor peso.}\end{figure}
+
+\foto[.94]{interfaz-final.png}{Captura obtenida al simular el renderizador VHDL final. Se habilitaron ambos canales y se inyectó el estado SD correcto como estímulos del banco de prueba; no es una fotografía de ejecución física.}
+La interfaz permite seleccionar canal, forma, frecuencia, amplitud, centro y estado de salida; incluye pasos de edición, repetición de controles táctiles y selección de tema. La curva presentada es una vista previa calculada, no una medición de VOUT. El botón SD solicita el guardado manual. Los avisos distinguen operación en curso, éxito y error.
+\subsection{UART y protocolo táctil}
+El SP3232 adapta las señales de la FPGA al enlace RS-232 del panel \cite{sp}. RX y TX se nombran desde la FPGA: UB22 recibe y UB24 transmite. La UART opera a 9600 baudios, ocho bits de datos, sin paridad y un bit de parada.
+
+La implementación se basa en la decodificación experimental del controlador disponible, documentada en \texttt{PROTOCOLO.md} \cite{touch}. Los comandos se delimitan con SOH (\texttt{01}) y CR (\texttt{0D}); la confirmación observada es \texttt{01 30 0D}. Los reportes táctiles tienen cinco bytes: estado y dos pares de coordenadas de siete bits:
+\begin{equation}
+X=b_1+(b_2\ll7),\qquad Y=b_3+(b_4\ll7).
+\end{equation}
+El primer byte permite sincronizar el paquete y distinguir contacto y liberación. Se aplican límites de calibración, inversión del eje vertical y escalado fijo a la pantalla. La capacidad de codificación del paquete no se interpreta como exactitud física del sensor. La lógica también tolera respuestas de comandos intercaladas con reportes de contacto.
+
+\section{Persistencia en microSD}
+\subsection{Organización y propósito}
+La tarjeta conserva los parámetros del instrumento; no alimenta las muestras en tiempo real ni actúa como ampliación directa de la RAM interna. Las tablas y recursos gráficos de esta versión permanecen en memoria de la FPGA. Se utiliza SPI por simplicidad y porque su caudal es suficiente para bloques de configuración de 512 bytes.
+
+La inicialización contempla tarjetas SDSC y SDHC. Los divisores utilizados producen aproximadamente 390,625 kHz durante el inicio y 3,125 MHz en transferencias rápidas. La tarjeta de 512 MB disponible fue suficiente para el objetivo del proyecto. La compatibilidad de control no sustituye una certificación con todas las tarjetas comerciales.
+
+No se implementa FAT. Los sectores LBA 9234 y 9235 se reservan para las copias A y B de una única configuración. El formato se identifica con la firma \texttt{DPLCFG01}.
+\begin{table}[htbp]\centering\caption{Formato de un bloque de configuración; enteros de varios bytes en orden little-endian.}
+
+\begin{tabularx}{\linewidth}{llY}\toprule
+Bytes & Campo & Contenido \\\midrule
+0--7 & Firma & Identificador del formato.\\
+8--11 & Secuencia & Contador de versión de 32 bits.\\
+12--15 & Interfaz & Tema, canal, paso y byte reservado.\\
+16--23 & Canal 1 & Frecuencia, Vpp, centro, forma y habilitación.\\
+24--31 & Canal 2 & Mismo esquema para el segundo canal.\\
+32--509 & Reserva & Espacio reservado del formato.\\
+510--511 & CRC16 & CCITT, polinomio \texttt{1021}, inicio cero, bytes 0--509.\\\bottomrule
+\end{tabularx}\end{table}
+\subsection{Lectura, guardado y recuperación}
+Al arrancar se leen ambas copias con CMD17, se verifican firma, CRC y rangos, y se elige la secuencia válida más reciente. Si ninguna es válida se emplean valores predeterminados. Un toque en SD toma una instantánea y escribe mediante CMD24 la copia alterna con una secuencia nueva; luego la relee y compara sus 512 bytes antes de declarar éxito.
+
+La copia anterior permite recuperar una configuración válida si la otra queda incompleta. Es una estrategia de redundancia y detección, no una garantía absoluta frente a todos los modos de fallo internos de una tarjeta durante una pérdida de energía. La configuración guarda las habilitaciones en cero y la carga también fuerza ambos canales deshabilitados. Las escrituras son manuales; no se guarda automáticamente en cada cambio de parámetro.
+
+\section{Construcción física}
+La implementación entregada utiliza baquelita perforada, conectores y puentes de soldadura. Una placa aloja los dos DAC y otra la red de vídeo y sus conexiones auxiliares. Ambas se conectan a los puertos de la DueProLogic. Un cable plano enlaza el adaptador VGA y un módulo SP3232 comunica con el DB9 del touch. Las fotografías muestran el montaje real, sin atribuirle un proceso de fabricación de PCB por grabado.
+\foto[.86]{montaje-final.png}{Conjunto construido: DueProLogic, placas de expansión perforadas, cable VGA y adaptador serial del touch.}
+\begin{figure}[htbp]\centering
+\begin{minipage}{.48\linewidth}\centering\includegraphics[width=\linewidth]{figuras/dacs-superior.png}\par\small Componentes y conectores.\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}\centering\includegraphics[height=5.5cm]{figuras/dacs-inferior.png}\par\small Puentes y soldaduras.\end{minipage}
+\caption{Placa perforada de los dos DAC. Fotografías del montaje entregado.}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[height=6cm]{figuras/vga-superior.png}\hspace{1cm}
+\includegraphics[height=6cm]{figuras/vga-inferior.png}
+\caption{Placa VGA/touch: resistencias y conectores, y vista inferior del cableado.}
+\end{figure}
+\begin{figure}[htbp]\centering
+\begin{minipage}{.48\linewidth}\includegraphics[width=\linewidth]{figuras/adaptador-rs232.png}\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\includegraphics[width=\linewidth]{figuras/conector-vga.png}\end{minipage}
+\caption{Adaptador SP3232 con DB9 y cable del conector VGA a cabecera de 16 contactos.}
+\end{figure}
+\foto[.62]{monitor-utilizado.png}{Monitor utilizado para visualización y entrada táctil. La fotografía se tomó con la pantalla apagada y documenta el equipo, no una prueba de vídeo.}
+
+\subsection{Incidencias resueltas durante la integración}
+El enlace USB presentó desconexiones que se redujeron al utilizar el cable adecuado y un hub estable. Se obtuvo un respaldo de la flash mediante dos lecturas idénticas antes de modificar su contenido. En la adaptación RS-232 se sustituyó un transceptor defectuoso; posteriormente se confirmó transmisión, recepción y funcionamiento táctil.
+
+La microSD requirió revisar la correspondencia real de los contactos del socket y corregir su orientación. Un falso contacto en DAT3 también afectó las pruebas. Se comprobó continuidad y se generaron frecuencias distintas en los pines para identificarlos. Estas comprobaciones permitieron separar fallos del montaje de errores del protocolo. El ruido visible al conectar el touch se corrigió en el circuito antes de continuar con la interfaz.
+
+\section{Verificación y resultados}
+\subsection{Simulación y comprobaciones automáticas}
+La evidencia de entrega registra 21 casos GHDL, incluidos ensayos históricos de control y equivalencia de vídeo. El proyecto final independiente se verificó con 19 casos de Questa y cinco comprobaciones del sistema de compilación. Son conjuntos parcialmente coincidentes; no se suman como 40 ensayos independientes.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{lY}\toprule
+Grupo & Comportamiento comprobado \\\midrule
+Almacenamiento & Copias válidas e inválidas, cambios durante una operación y recuperación.\\
+Transporte SD & Lectura y escritura SPI en el modelo de tarjeta.\\
+Restauración & Carga de parámetros y arranque con salidas deshabilitadas.\\
+Controles y motores & Cambios independientes de canal y generación de muestras.\\
+Avisos de guardado & Secuencia de notificación de éxito y de error.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+La simulación comprueba el comportamiento lógico bajo los estímulos incluidos. Las conexiones eléctricas, la calidad de imagen y la salida analógica requieren además ensayos físicos.
+\subsection{Uso de recursos y temporización}
+\begin{table}[htbp]\centering\caption{Resultados conservados de entrega y recompilación local del proyecto independiente \cite{validacion}.}
+\begin{tabular}{lrrr}\toprule
+Recurso / medida & Entrega & Local Linux & Capacidad \\\midrule
+Elementos lógicos & 5923 & 5918 & 6272\\
+Registros & 2332 & 2332 & ---\\
+Bits de memoria lógica & 199808 & 199808 & 276480\\
+Bloques M9K & 30 & 30 & 30\\
+Multiplicadores de 9 bits & 30 & 30 & 30\\
+Margen mínimo setup (ns) & 1,679 & 2,107 & ---\\
+Margen mínimo hold (ns) & 0,094 & 0,138 & ---\\\bottomrule
+\end{tabular}\end{table}
+El ajuste local ocupa aproximadamente el 94,4\% de los elementos lógicos y todos los bloques M9K y multiplicadores disponibles. Aunque los bits útiles de memoria representan cerca del 72,3\% de la capacidad total, la organización y granularidad de los bloques impiden interpretar el resto como bloques libres. Por tanto, el margen para nuevas funciones es reducido.
+
+Las fuentes, gráficos, tablas y circuitos de escalado compiten por estos recursos. Se utilizaron recursos gráficos compactos y aritmética de punto fijo. La UART diagnóstica está desactivada en la configuración final. La microSD no libera memoria por el solo hecho de conectarse: hacerlo requeriría rediseñar la carga, caché y acceso a los recursos.
+
+Los márgenes de temporización son positivos para las restricciones incluidas en el proyecto. No representan una medición de integridad de señal en los cables externos. La diferencia de cinco elementos lógicos entre compilaciones no cambia el RTL: los 30 archivos RTL proceden de la versión entregada. Después se uniformó su formato con VSG; se comprobó la conservación de tokens y literales, además de ejecutar de nuevo las simulaciones.
+\subsection{Ensayos físicos de salida y vídeo}
+\foto[.92]{osciloscopio-dos-canales.png}{Ensayo previo de los dos DAC y la síntesis sinusoidal a 1 kHz. Las señales se configuraron opuestas en esa prueba; la versión final permite parámetros independientes.}
+En la captura se observa una frecuencia de 1,000 kHz, base de tiempo de 200 $\mu$s/div y escala vertical de 500 mV/div. El osciloscopio indica aproximadamente 1,640 Vpp en un canal y 1,600 Vpp en el otro, frente a una amplitud nominal de 1,650 Vpp. La captura confirma generación simultánea, pero no proporciona una medición de THD, calibración completa ni exactitud de fase.
+
+La red RGB444 se comprobó con escalas por componente, escala de grises y mosaicos de color. También se verificaron la interfaz física, las acciones del touch y la modificación de los canales durante el desarrollo. Persisten aspectos de acabado gráfico y fluidez susceptibles de mejora.
+\foto[.75]{rgb444-monitor.png}{Prueba física de niveles RGB444 con escalas y mosaicos, anterior a la interfaz final.}
+\subsection{Almacenamiento y programación}
+Se realizaron lecturas repetidas de sectores, escrituras con comparación posterior y restauración de datos de prueba. Después se comprobó el guardado y la recuperación de parámetros del instrumento. La versión final utiliza solamente la configuración A/B descrita en este informe; los formatos experimentales anteriores no forman parte de su interfaz de usuario.
+
+El registro de entrega documenta programación y verificación de una imagen de 524288 bytes y CONF\_DONE activo. La imagen recompilada localmente para el proyecto independiente tiene el mismo tamaño y su SHA-256 se conserva en \texttt{validation/local.json}; no se presenta esa recompilación como una nueva prueba física. La indicación visual final de guardado fue probada por simulación; no se añade una confirmación física específica que no figure en la evidencia disponible.
+
+\section{Relación con la rúbrica y límites}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{p{4cm}rY}\toprule
+Criterio & Puntos & Evidencia y alcance \\\midrule
+Diseño lógico y VHDL & 3 & DDS, registros, contadores y máquinas de estados.\\
+Componentes, memoria e interfaces & 2 & Dos DAC, microSD, UART táctil y VGA.\\
+Funcionamiento y objetivos & 2,5 & Generación, edición y persistencia comprobadas.\\
+Diseño y fabricación de PCB & 2 & Montaje en placa perforada; no se entrega PCB de diseño propio ni Gerbers.\\
+Maqueta física & 2 & Fotografías del conjunto y placas reales.\\
+Documentación, simulación y pruebas & 2 & Fuentes, bancos de prueba, registros y capturas.\\
+Presentación y defensa & 1,5 & Arquitectura, demostración y explicación de decisiones.\\\bottomrule
+\end{tabularx}
+\end{table}
+La tabla relaciona el trabajo con los criterios, sin asignar una calificación. La versión realizada adapta la memoria y la interacción respecto a la propuesta inicial. No se incorporó una etapa operacional ni un circuito MSI externo, y no se presenta simulación de Proteus como evidencia de la entrega. La placa perforada no equivale al requisito de fabricación de una PCB específica.
+
+Las principales limitaciones técnicas son el rango unipolar, la ausencia de caracterización de distorsión, la cantidad decreciente de muestras por periodo y la elevada ocupación de recursos. Tampoco se implementaron instrumentos lógicos ni múltiples presets. La tarjeta SD se dedica al almacenamiento propio del proyecto, sin sistema de archivos.
+
+\section{Conclusiones y trabajo futuro}
+Se obtuvo un generador digital de dos canales con conversión externa de 12 bits, edición táctil y conservación manual de configuración. La concurrencia de la FPGA permitió mantener síntesis, vídeo y comunicaciones dentro de un único diseño VHDL. Las pruebas físicas confirmaron las salidas y las interfaces; los ensayos automatizados ampliaron la cobertura de persistencia y control.
+
+La integración mostró la importancia de verificar niveles eléctricos, continuidad y correspondencia de contactos antes de modificar el protocolo. También evidenció que disponer de almacenamiento externo no implica disponer de más RAM ni de lógica libre. Las mejoras siguientes deberían priorizar el acabado de la interfaz y una caracterización analógica de frecuencia, amplitud y distorsión. Una futura revisión podría añadir filtro y protección de salida, PCB específica y carga de recursos desde SD, después de estudiar el presupuesto de hardware.
+
+\appendix
+\clearpage\section{Asignación final de señales}
+Los nombres UB corresponden al esquema de la DueProLogic y los números indican los pines del encapsulado EP4CE6E22C8 \cite{placa}. No deben interpretarse como la numeración física de un conector sin consultar su orientación.
+\begin{longtable}{lll}\toprule
+Señal RTL & Señal de placa & Pin FPGA \\\midrule\endhead
+clk\_100 & Reloj100 MHz & 88 \\
+vga\_g[0] & UB23 & 114 \\
+vga\_g[1] & UB25 & 112 \\
+vga\_g[2] & UB27 & 110 \\
+vga\_g[3] & UB29 & 105 \\
+vga\_r[0] & UB31 & 103 \\
+vga\_r[1] & UB33 & 100 \\
+vga\_r[2] & UB35 & 98 \\
+vga\_r[3] & UB37 & 51 \\
+vga\_b[0] & UB39 & 87 \\
+vga\_b[1] & UB41 & 85 \\
+vga\_b[2] & UB43 & 83 \\
+vga\_b[3] & UB45 & 77 \\
+vga\_hsync\_n & UB49 & 75 \\
+vga\_vsync\_n & UB51 & 71 \\
+dac0\_cs\_n & UB16 & 127 \\
+dac0\_sck & UB17 & 128 \\
+dac0\_sdi & UB18 & 129 \\
+dac1\_cs\_n & UB19 & 132 \\
+dac1\_sck & UB20 & 133 \\
+dac1\_sdi & UB21 & 135 \\
+touch\_rx & UB22 & 115 \\
+touch\_tx & UB24 & 113 \\
+sd\_sck & UB13 & 54 \\
+sd\_cmd & UB12 & 67 \\
+sd\_dat3 & UB11 & 66 \\
+sd\_dat0 & UB14 & 55 \\
+diag\_rx & UB0 & 136 \\
+diag\_tx & UB1 & 137 \\
+\bottomrule\end{longtable}
+La UART diagnóstica aparece en las restricciones, pero está desactivada mediante el genérico \texttt{DIAGNOSTIC} en falso. Todos los circuitos comparten GND; las señales RS-232 atraviesan el transceptor antes de llegar a la FPGA.
+
+\begin{thebibliography}{9}
+\bibitem{rubrica} Guía de la asignatura. \emph{Proyectos Finales: Circuitos Digitales II, Ciclo 3-2026}. Proyecto 3 y rúbrica general. Copia local: \texttt{referencias/Proyectos\_Finales\_Circuitos\_Digitales\_II.pdf}.
+\bibitem{mcp} Microchip Technology. \emph{MCP4921/4922: 12-Bit DAC with SPI Interface}, DS21897B. \url{https://ww1.microchip.com/downloads/en/DeviceDoc/21897B.pdf}.
+\bibitem{sp} MaxLinear. \emph{SP3222E/SP3232E RS-232 Transceivers}. \url{https://www.maxlinear.com/ds/sp3222e_sp3232e.pdf}.
+\bibitem{placa} Earth People Technology. \emph{DueProLogic USB FPGA Schematic}, revisión V7. Documento del fabricante conservado en los recursos del proyecto original.
+\bibitem{touch} Documentación experimental del proyecto. \emph{Protocolo del controlador táctil serial}, \texttt{PROTOCOLO.md}. Copia en \texttt{referencias/protocolo-touch.md}.
+\bibitem{validacion} DUE/LAB. \emph{Registros de validación de entrega y exportación independiente}. Archivos JSON del directorio \texttt{validation}; fuentes finales de referencia: commit \texttt{8c40b97}.
+\end{thebibliography}
+\end{document}

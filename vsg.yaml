@@ -1,0 +1,57 @@
+# VSG 3.36.0: formato uniforme sin imponer nombres ni cambiar sintaxis opcional.
+rule:
+  global:
+    indent_size: 2
+  group:
+    blank_line:
+      disable: true
+    alignment:
+      disable: true
+    length:
+      disable: true
+    naming:
+      disable: true
+    structure::optional:
+      disable: true
+    case::name:
+      disable: true
+    case::label:
+      disable: true
+  signal_007:
+    disable: true
+  if_002:
+    disable: true
+  process_016:
+    disable: true
+  process_018:
+    disable: true
+  signal_015:
+    disable: true
+  variable_015:
+    disable: true
+  port_026:
+    disable: true
+  generic_map_008:
+    disable: true
+  port_map_008:
+    disable: true
+  instantiation_034:
+    disable: true
+  # Declaraciones compactas sin "is" en process son válidas; no exigir esa separación.
+  process_026:
+    disable: true
+  entity_017:
+    disable: true
+  process_400:
+    disable: true
+  variable_007:
+    disable: true
+  port_012:
+    disable: true
+  # Un espacio entre dirección y tipo, sin rellenar columnas.
+  port_007:
+    spaces_before: 1
+    spaces_after: 1
+  port_008:
+    spaces_before: 1
+    spaces_after: 1

@@ -1,0 +1,169 @@
+{
+  "project": "DUE/LAB",
+  "author": "Reynaldo Veloz",
+  "created": "2026-12-11",
+  "source_repository": "https://github.com/soynaldo/FPGA_projects",
+  "source_commit": "8c40b9715221b5faf022a7c2ea69a406e7b87f8f",
+  "source_project": "function-generator/pruebas/38_interfaz_configuracion",
+  "rtl_byte_identical": true,
+  "files": [
+    {
+      "file": "rtl/sine_lut_pkg.vhd",
+      "source": "function-generator/rtl/sine_lut_pkg.vhd",
+      "sha256": "7bcc4fdd7409a0780f121595fe67b1ea028e8c476cb281de90266825edc7d99e"
+    },
+    {
+      "file": "rtl/instrument_pkg.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/instrument_pkg.vhd",
+      "sha256": "5db1b7f013c09e29785d86ba157517877a1cfc04670361c189ea24fd8a6cb16b"
+    },
+    {
+      "file": "rtl/instrument_assets.vhd",
+      "source": "function-generator/pruebas/28_interfaz_assets/rtl/instrument_assets.vhd",
+      "sha256": "bd634bb9897c0444f504d4087015e3a5997781e7c78d5acfd322e1c62fe36b58"
+    },
+    {
+      "file": "rtl/instrument_strings.vhd",
+      "source": "function-generator/pruebas/28_interfaz_assets/rtl/instrument_strings.vhd",
+      "sha256": "6653036e36863fe8695363fc6072bc565a88f2a4968f756448a34505e084bd46"
+    },
+    {
+      "file": "rtl/instrument_text.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/instrument_text.vhd",
+      "sha256": "650024e876570fe1a1dd25f2cc5c9c9972fe8865246612bbc70b432d0a878b46"
+    },
+    {
+      "file": "rtl/dds_waveforms.vhd",
+      "source": "function-generator/pruebas/17_touch_directo/rtl/dds_waveforms.vhd",
+      "sha256": "36c5cf6dea6687e0195335f4ee9e72c396f323e0bd45d5c8aa378875eefa7afa"
+    },
+    {
+      "file": "rtl/sample_enable.vhd",
+      "source": "function-generator/rtl/sample_enable.vhd",
+      "sha256": "cadbb0d3c0b7ebe28a4f9e416348d9e271db2691bb43328671cd07a6c071565d"
+    },
+    {
+      "file": "rtl/mcp4921_spi.vhd",
+      "source": "function-generator/rtl/mcp4921_spi.vhd",
+      "sha256": "792386b02db5a7b76f69bdec240cf9d03599323f9c2f5e29877e7bbc6c3bca24"
+    },
+    {
+      "file": "rtl/bcd_converter.vhd",
+      "source": "function-generator/pruebas/17_touch_directo/rtl/bcd_converter.vhd",
+      "sha256": "76782f87cf4e38ee9ea6fc7307988f2eb197edc03231be8398c607fb6af8433a"
+    },
+    {
+      "file": "rtl/unsigned_divider.vhd",
+      "source": "function-generator/pruebas/17_touch_directo/rtl/unsigned_divider.vhd",
+      "sha256": "387ec9e0026da20273831d01120f28b7bbb3cf9c18e8e718c8a03ad3ed3d3eb4"
+    },
+    {
+      "file": "rtl/channel_engine.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/channel_engine.vhd",
+      "sha256": "6d4fce8157f2fb4a37f79e14505261aced029cb6e92b70a01b98824005ae8c80"
+    },
+    {
+      "file": "rtl/touch_uart.vhd",
+      "source": "function-generator/pruebas/17_touch_directo/rtl/touch_uart.vhd",
+      "sha256": "0c5b77d759276d01324eb8d389cb8b8f83abb5ac51061cadd826d04febe157fc"
+    },
+    {
+      "file": "rtl/microtouch_parser.vhd",
+      "source": "function-generator/pruebas/17_touch_directo/rtl/microtouch_parser.vhd",
+      "sha256": "619e04f9be246ba7832e61ba7ba34d2ba5483913c69b3a6c7914789a062e3c56"
+    },
+    {
+      "file": "rtl/touch_init.vhd",
+      "source": "function-generator/pruebas/17_touch_directo/rtl/touch_init.vhd",
+      "sha256": "18ec1294be43783c8623ae03582489296df0c3305092e77b27753c8bc81a1d14"
+    },
+    {
+      "file": "rtl/touch_mapper.vhd",
+      "source": "function-generator/pruebas/17_touch_directo/rtl/touch_mapper.vhd",
+      "sha256": "adeffc8523db7b4629e249dbe8d1fb34156ad344376c560d88f3cfffcf14904d"
+    },
+    {
+      "file": "rtl/ui_events.vhd",
+      "source": "function-generator/pruebas/17_touch_directo/rtl/ui_events.vhd",
+      "sha256": "bdcd4a3d6e04565888f7da52ab2db8402cc9949f95691e9aa3f289cf71d94e5a"
+    },
+    {
+      "file": "rtl/instrument_controller.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/instrument_controller.vhd",
+      "sha256": "4143a90096d79e78c27edbbaa6c4e97676a8b690cf6af292b0e8918b33d875d6"
+    },
+    {
+      "file": "rtl/instrument_tiles.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/instrument_tiles.vhd",
+      "sha256": "43626d91a97e5541e23c9a3fb8aefacc393691adf5c7a54b90e47722e2fe873f"
+    },
+    {
+      "file": "rtl/instrument_preview.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/instrument_preview.vhd",
+      "sha256": "6321976bfcbb2f13d603e1d06fb33810f84bd1e94f66ba77050e6cd8e153819d"
+    },
+    {
+      "file": "rtl/instrument_surfaces.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/instrument_surfaces.vhd",
+      "sha256": "570556e742ea41ffa54e9826bdd670bc986d6e00f8d9faba61a6cb7dc3975934"
+    },
+    {
+      "file": "rtl/vga_instrument.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/vga_instrument.vhd",
+      "sha256": "7ef82233c0210ba66a6a634d0a15c43ea73b6ccc1d2fb4686c46756381eaf089"
+    },
+    {
+      "file": "rtl/sd_types.vhd",
+      "source": "function-generator/pruebas/27_recursos_sd/rtl/sd_types.vhd",
+      "sha256": "63311df6ea48b329fc4f0594477299f718e996e0b4372abcbe54e9b30ac7c68c"
+    },
+    {
+      "file": "rtl/config_format.vhd",
+      "source": "function-generator/pruebas/37_configuracion/rtl/config_format.vhd",
+      "sha256": "0aa17c1212ff5c9506bd629eee87affb27049b656c0b5093db7afc41ab6aadec"
+    },
+    {
+      "file": "rtl/config_bytes.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/config_bytes.vhd",
+      "sha256": "5193f2bc25d6a626d3c06dcbd5c6cd2c7cbf40c80c955ffdbb5940765ae7ee95"
+    },
+    {
+      "file": "rtl/config_store.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/config_store.vhd",
+      "sha256": "a2a9e61b3d647f16b7f5f0833ad4632a59167b37314aebc55bc3d08ade3921e6"
+    },
+    {
+      "file": "rtl/save_notice.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/save_notice.vhd",
+      "sha256": "a03ce6ed590f999c92200d3901e4fedd78e43e9ad4560808bae62136d6c35125"
+    },
+    {
+      "file": "rtl/sd_spi.vhd",
+      "source": "function-generator/pruebas/32_sd_spi/rtl/sd_spi.vhd",
+      "sha256": "ec25c8edae874c70cffe0410c67cc29037f5ec0f1d8d13638ed6091a5380487e"
+    },
+    {
+      "file": "rtl/diagnostic_uart.vhd",
+      "source": "function-generator/pruebas/27_recursos_sd/rtl/diagnostic_uart.vhd",
+      "sha256": "4b210925641e58cc8a946fd93668d7637f1a6908e9761a9e40352d35c53026bc"
+    },
+    {
+      "file": "rtl/config_diagnostic.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/rtl/config_diagnostic.vhd",
+      "sha256": "69f5e0ad575b66b3f321083631081e32b6f8f854bd5a6abe16381e73f4ba7222"
+    },
+    {
+      "file": "rtl/instrument.vhd",
+      "source": "function-generator/pruebas/38_interfaz_configuracion/instrument.vhd",
+      "sha256": "29a47f19066b2eb501725ba6481611cc60561c080fea66a2dfb6f96588f97265"
+    }
+  ],
+  "packaging_changes": [
+    "Rutas RTL reunidas bajo rtl/; restricciones y top originales conservados.",
+    "Flujo de compilación con el nuevo directorio raíz por defecto.",
+    "Pruebas autónomas finales; sin comparación con proyectos históricos.",
+    "Generador de assets opcional con rutas locales.",
+    "Auditoría específica de las advertencias127004: datos de ROM y tiles contrastados, sin entradas truncadas; las demás advertencias críticas siguen bloqueando el fit."
+  ],
+  "hardware_not_programmed_during_export": true
+}

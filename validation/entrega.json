@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-09",
+  "status": "programmed_and_full_flash_verified_hardware_observation_pending",
+  "tool": "Quartus Prime 25.1std Lite",
+  "resources": {
+    "logic_elements": 5923,
+    "device_logic_elements": 6272,
+    "registers": 2332,
+    "memory_bits": 199808,
+    "m9k": 30,
+    "multiplier_9bit_elements": 30
+  },
+  "synthesis_estimate_logic_elements": 6531,
+  "slacks_ns": {
+    "setup_worst": 1.679,
+    "hold_worst": 0.094,
+    "tns": 0.0
+  },
+  "generics": {
+    "DIAGNOSTIC": false,
+    "config_store.CHANGE_INPUT": true
+  },
+  "simulation": {
+    "simulator": "GHDL (scripts/ghdl_run.py)",
+    "passed": 21,
+    "failed": 0
+  },
+  "hardware_programmed": true,
+  "previous": {
+    "status": "does_not_fit",
+    "measured_in_project": "37_configuracion before separation of standalone backend",
+    "synthesis_logic_elements": 8782,
+    "combinational_functions": 7422,
+    "device_logic_elements": 6272,
+    "hardware_programmed": false,
+    "limitation": "Medición anterior al último ajuste del intervalo de guardado; no es un fit válido ni una predicción exacta del RTL actual.",
+    "surface_equivalence_pixels": 9216000
+  },
+  "previous_programmed_image": {
+    "date": "2026-12-09",
+    "tool": "dpl program --profile fast (Windows, D2XX)",
+    "image_sha256": "ae171dda8fe176c851c9399993d73ce3487897450925bdd33c24f0df71432226",
+    "bytes": 524288,
+    "sectors_written": 90,
+    "full_verify": true,
+    "conf_done": true,
+    "backup": "respaldos/antes-38-20261209 (prueba37, f2b3132b254e497819a059f5de65b1f8c8793a33ca067193a18417c811f053a9, dos lecturas identicas)"
+  },
+  "behavior": {
+    "save": "boton SD (accion SAVE)",
+    "autosave": false,
+    "enabled_saved": false,
+    "outputs_at_boot": "apagadas",
+    "notice": "boton SD: acento guardando, verde 2 s ok, rojo 2 s error"
+  },
+  "image_sha256": "6d3da977d000abe7dcccfcd026b2c5682fe919509cd32cbca4df26424c009ba5",
+  "programming": {
+    "date": "2026-12-09",
+    "tool": "dpl program --profile fast",
+    "image_sha256": "6d3da977d000abe7dcccfcd026b2c5682fe919509cd32cbca4df26424c009ba5",
+    "sectors_written": 90,
+    "full_verify": true,
+    "conf_done": true,
+    "backup": "respaldos/antes-38c-20261209 (guardado por boton sin aviso, eaea7ec3..., dos lecturas identicas)"
+  },
+  "previous_programmed_image_2": {
+    "date": "2026-12-09",
+    "tool": "dpl program --profile fast",
+    "image_sha256": "eaea7ec34ac11955a3fa4e5d0fdcd8b0f304f746a6b5b96ac1a69882c7e5b63b",
+    "sectors_written": 90,
+    "full_verify": true,
+    "conf_done": true,
+    "backup": "respaldos/antes-38b-20261209 (38 con autoguardado, ae171dda..., dos lecturas identicas)"
+  }
+}
