@@ -124,3 +124,17 @@ El manifiesto `validation/origen.json` conserva los hashes históricos originale
 no se reemplazan por los de los archivos formateados. El verificador de origen
 acepta únicamente identidad de bytes o coincidencia del registro de procedencia
 y de la huella léxica. La simulación sigue siendo necesaria para validar el diseño.
+
+## Formato Python
+
+Los nueve archivos Python de `scripts/` y `tools/` usan Ruff, con sangría de
+cuatro espacios, comillas dobles y longitud objetivo de 100 caracteres. La
+configuración está en `ruff.toml` y la versión se fija en `requirements-format.txt`.
+Se utiliza el mismo entorno de las herramientas de formato VHDL:
+
+```sh
+.venv-vsg/bin/python -m pip install -r requirements-format.txt
+.venv-vsg/bin/ruff format scripts tools
+.venv-vsg/bin/ruff format --check scripts tools
+python3 -m unittest discover -s tools/tests
+```
